@@ -44,6 +44,7 @@ object KaashScreenFace : ScreenFace {
     override val name = "Kaash"
     override val description = "Modular bento layout on a twelve-column grid"
     override val recommendedColorThemeId = "ink_saffron"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,

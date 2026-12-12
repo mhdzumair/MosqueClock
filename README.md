@@ -6,7 +6,7 @@ A comprehensive Android TV application designed for mosques to display prayer ti
 
 ### Clock face gallery
 
-Eight TV faces—Classic, Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, and Mihrab—provide
+Ten TV faces—Classic, Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, Mihrab, Falak, and Zellij—provide
 individually styled clock, prayer schedule, countdown, bayan, and dua screens.
 Horizon Mobile provides a portrait schedule with azan and iqamah visible together.
 
@@ -115,7 +115,7 @@ to receive this fix. Live device checks are opt-in:
 ### ⚙️ Customization Options
 - **Mosque Name**: Add custom mosque name display
 - **Location Settings**: Configure region, city, and zones
-- **Screen Face Registry**: Classic, Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, and Mihrab provide complete dashboard, countdown, bayan, and dua experiences through one extensible face contract; Horizon Mobile provides a portrait layout
+- **Screen Face Registry**: Classic, Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, Mihrab, Falak, and Zellij provide complete dashboard, countdown, bayan, and dua experiences through one extensible face contract; Horizon Mobile provides a portrait layout
 - **Color Theme Selection**: 23 portable themes, including three face-specific canonical palettes
 - **Clock Type**: Choose between Digital, Analog, or Both clocks displayed simultaneously
 - **Font Sizes**: Adjustable font sizes (Small, Medium, Large, Extra Large)

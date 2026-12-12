@@ -40,6 +40,7 @@ object SaharScreenFace : ScreenFace {
     override val name = "Sahar"
     override val description = "Clear daylight clock with an aligned prayer timetable"
     override val recommendedColorThemeId = "daylight_ivory"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,

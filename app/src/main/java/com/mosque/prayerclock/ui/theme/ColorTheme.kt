@@ -2,6 +2,7 @@ package com.mosque.prayerclock.ui.theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 
 /**
  * CompositionLocal for providing the current color theme throughout the app
@@ -169,6 +170,15 @@ object AppColorThemes {
     val MonoContrast = portableTheme(
         "mono_contrast", "Mono Contrast", "Maximum-contrast monochrome display",
         Color(0xFF000000), Color(0xFF141414), Color(0xFFFFFFFF), Color(0xFFE0E0E0), Color(0xFF8F8F8F),
+    )
+
+    val AstralIndigo = portableTheme(
+        "astral_indigo", "Astral Indigo", "Falak's night-sky indigo with starlight gold",
+        Color(0xFF0B1033), Color(0xFF151C4A), Color(0xFFF2F0E6), Color(0xFFE9C46A), Color(0xFFF4845F),
+    )
+    val CobaltTile = portableTheme(
+        "cobalt_tile", "Cobalt Tile", "Zellij's glazed cobalt with turquoise and tomato",
+        Color(0xFF123A8C), Color(0xFF1B4BA8), Color(0xFFF8F6EF), Color(0xFF6FE0D2), Color(0xFFFF8A6B),
     )
 
     val HorizonDusk = ColorTheme(
@@ -644,10 +654,8 @@ object AppColorThemes {
             overlayColor = Color(0xFF000000),
         )
 
-    /**
-     * Returns all available themes
-     */
-    fun getAllThemes(): List<ColorTheme> =
+    /** Themes authored for the Classic face: black background, identity carried by surface* slots. */
+    private val classicEraThemes by lazy {
         listOf(
             ClassicMosque,
             MidnightBlue,
@@ -659,6 +667,35 @@ object AppColorThemes {
             BurgundyElegance,
             SapphireNight,
             AmberSunset,
+        )
+    }
+
+    /**
+     * The theme as the role-based faces (Ufuq, Safaa, Noor, Sahar, Kaash, Mihrab) should read it.
+     * Classic-era themes use the same slots with different meanings (uiTertiary is not an alert,
+     * the accent is often near-white, the background is always black), so they are re-expressed
+     * through the portable roles; every other theme already follows the face contract.
+     */
+    fun forFaces(theme: ColorTheme): ColorTheme {
+        if (theme !in classicEraThemes) return theme
+        val a = theme.primaryAccent
+        val isNeutral = maxOf(a.red, a.green, a.blue) - minOf(a.red, a.green, a.blue) < 0.15f
+        return portableTheme(
+            theme.id, theme.name, theme.description,
+            background = lerp(theme.surfaceDark, Color.Black, 0.5f),
+            panel = theme.surfaceDark,
+            ink = theme.textPrimary,
+            // A silver/pearl accent is indistinguishable from the ink, so use the theme's hue.
+            accent = if (isNeutral) theme.nextAzanTime else a,
+            alert = theme.sunriseTime,
+        )
+    }
+
+    /**
+     * Returns all available themes
+     */
+    fun getAllThemes(): List<ColorTheme> =
+        classicEraThemes + listOf(
             DaylightIvory,
             MorningMist,
             ParchmentSepia,
@@ -672,6 +709,8 @@ object AppColorThemes {
             HorizonDusk,
             NoticePaper,
             AmberMatrix,
+            AstralIndigo,
+            CobaltTile,
         )
 
     /**

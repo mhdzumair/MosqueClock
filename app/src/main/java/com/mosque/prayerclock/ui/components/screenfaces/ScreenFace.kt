@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import com.mosque.prayerclock.ui.theme.AppColorThemes
+import com.mosque.prayerclock.ui.theme.LocalColorTheme
 import com.mosque.prayerclock.ui.components.screenfaces.shared.LocalInlineCountdownPrayer
 import androidx.compose.ui.Modifier
 import com.mosque.prayerclock.ui.components.DuaForJoiningSaff
@@ -17,6 +20,9 @@ interface ScreenFace {
     val description: String
     val recommendedColorThemeId: String? get() = null
     val legacyIds: Set<String> get() = emptySet()
+
+    /** True for faces that read LocalColorTheme by role; they receive [AppColorThemes.forFaces]. */
+    val usesFacePalette: Boolean get() = false
 
     @Composable
     fun Dashboard(
@@ -72,21 +78,25 @@ fun ScreenFace.Render(
     callbacks: ScreenFaceCallbacks,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalInlineCountdownPrayer provides data.inlineCountdownPrayer) {
-            Dashboard(data, callbacks, Modifier.fillMaxSize())
-        }
-        data.fullScreenCountdownData
-            ?.takeIf { data.shouldShowFullScreenCountdown }
-            ?.let {
-                if (it.kind == CountdownKind.FRIDAY_NIGHT_BAYAN) {
-                    FridayNightBayanCountdown(data, it, Modifier.fillMaxSize())
-                } else {
-                    Countdown(data, it, Modifier.fillMaxSize())
-                }
+    val theme = LocalColorTheme.current
+    val faceTheme = if (usesFacePalette) remember(theme) { AppColorThemes.forFaces(theme) } else theme
+    CompositionLocalProvider(LocalColorTheme provides faceTheme) {
+        Box(modifier = modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalInlineCountdownPrayer provides data.inlineCountdownPrayer) {
+                Dashboard(data, callbacks, Modifier.fillMaxSize())
             }
-        if (data.shouldShowDua) Dua(data, Modifier.fillMaxSize())
-        data.jummahData?.let { FridayBayan(data, it, Modifier.fillMaxSize()) }
+            data.fullScreenCountdownData
+                ?.takeIf { data.shouldShowFullScreenCountdown }
+                ?.let {
+                    if (it.kind == CountdownKind.FRIDAY_NIGHT_BAYAN) {
+                        FridayNightBayanCountdown(data, it, Modifier.fillMaxSize())
+                    } else {
+                        Countdown(data, it, Modifier.fillMaxSize())
+                    }
+                }
+            if (data.shouldShowDua) Dua(data, Modifier.fillMaxSize())
+            data.jummahData?.let { FridayBayan(data, it, Modifier.fillMaxSize()) }
+        }
     }
 }
 
@@ -100,6 +110,8 @@ object ScreenFaceRegistry {
         SaharScreenFace,
         KaashScreenFace,
         MihrabScreenFace,
+        FalakScreenFace,
+        ZellijScreenFace,
         MobileScreenFace,
         HorizonMobileScreenFace,
     )

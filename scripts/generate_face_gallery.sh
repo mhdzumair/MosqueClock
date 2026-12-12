@@ -4,7 +4,7 @@ set -euo pipefail
 workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 raw_dir="${FACE_GALLERY_RAW_DIR:-$workspace_dir/build/face-gallery-raw}"
 gallery_dir="$workspace_dir/docs/face-gallery"
-faces="${FACE_GALLERY_FACES:-classic,horizon,ufuq,safaa,noor,sahar,kaash,mihrab}"
+faces="${FACE_GALLERY_FACES:-classic,horizon,ufuq,safaa,noor,sahar,kaash,mihrab,falak,zellij}"
 languages="${FACE_GALLERY_LANGUAGES:-en,ta,si}"
 # Leave unset to use each face's own canonical palette (see face_theme below). Set to a
 # comma-separated theme list to sweep every selected face through those themes instead.
@@ -40,6 +40,8 @@ face_name() {
         sahar) echo "Sahar" ;;
         kaash) echo "Kaash" ;;
         mihrab) echo "Mihrab" ;;
+        falak) echo "Falak" ;;
+        zellij) echo "Zellij" ;;
     esac
 }
 
@@ -54,6 +56,8 @@ face_theme() {
         sahar) echo "daylight_ivory" ;;
         kaash) echo "ink_saffron" ;;
         mihrab) echo "sand_terracotta" ;;
+        falak) echo "astral_indigo" ;;
+        zellij) echo "cobalt_tile" ;;
     esac
 }
 
@@ -82,6 +86,8 @@ theme_name() {
         horizon_dusk) echo "Horizon-Dusk" ;;
         notice_paper) echo "Notice-Paper" ;;
         amber_matrix) echo "Amber-Matrix" ;;
+        astral_indigo) echo "Astral-Indigo" ;;
+        cobalt_tile) echo "Cobalt-Tile" ;;
     esac
 }
 

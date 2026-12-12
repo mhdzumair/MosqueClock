@@ -44,5 +44,11 @@ class ScreenFaceRegistryTest {
         assertEquals("daylight_ivory", recommendations["sahar"])
         assertEquals("ink_saffron", recommendations["kaash"])
         assertEquals("sand_terracotta", recommendations["mihrab"])
+        assertEquals("astral_indigo", recommendations["falak"])
+        assertEquals("cobalt_tile", recommendations["zellij"])
+        // A recommendation that is not a registered theme would silently fall back to Classic.
+        ScreenFaceRegistry.faces.mapNotNull { it.recommendedColorThemeId }.forEach {
+            assertEquals(it, com.mosque.prayerclock.ui.theme.AppColorThemes.getThemeById(it).id)
+        }
     }
 }

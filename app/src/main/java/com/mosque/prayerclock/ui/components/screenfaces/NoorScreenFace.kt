@@ -38,6 +38,7 @@ object NoorScreenFace : ScreenFace {
     override val name = "Noor"
     override val description = "High-contrast matrix mosque board"
     override val recommendedColorThemeId = "amber_matrix"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,

@@ -6,13 +6,13 @@ Browse the complete screen compositions for each face. Click an image to open th
 
 ## Screen coverage
 
-The latest sheets for Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, and Mihrab contain ten screens: digital, analog, azan under one hour, iqamah waiting, Friday bayan, azan countdown, dua, next-day Fajr, iqamah countdown, and Friday-night bayan countdown. Each face uses its recommended palette.
+The latest sheets for Horizon, Ufuq, Safaa, Noor, Sahar, Kaash, Mihrab, Falak, and Zellij contain ten screens: digital, analog, azan under one hour, iqamah waiting, Friday bayan, azan countdown, dua, next-day Fajr, iqamah countdown, and Friday-night bayan countdown. Each face uses its recommended palette.
 
 Classic sheets are earlier references and were excluded from the latest review. Horizon Mobile is shown separately in portrait. Screenshots use fixed preview times and sample weather.
 
 ## Faces
 
-[Classic](#classic) | [Horizon](#horizon) | [Ufuq](#ufuq) | [Safaa](#safaa) | [Noor](#noor) | [Sahar](#sahar) | [Kaash](#kaash) | [Mihrab](#mihrab) | [Horizon Mobile](#horizon-mobile)
+[Classic](#classic) | [Horizon](#horizon) | [Ufuq](#ufuq) | [Safaa](#safaa) | [Noor](#noor) | [Sahar](#sahar) | [Kaash](#kaash) | [Mihrab](#mihrab) | [Falak](#falak) | [Zellij](#zellij) | [Horizon Mobile](#horizon-mobile)
 
 ## Classic
 
@@ -218,6 +218,58 @@ Classic sheets are earlier references and were excluded from the latest review. 
 
 <a href="face-gallery/Mihrab-Sand-Terracotta-SI.png">
   <img src="face-gallery/Mihrab-Sand-Terracotta-SI.png" width="100%" alt="Mihrab clock face — Sinhala screen gallery" />
+</a>
+
+</details>
+
+## Falak
+
+**Palette:** Astral indigo. The day drawn as one 24-hour ring: prayers sit at their real positions, a sun marks the current time, and the arc to the next prayer is lit.
+
+<a href="face-gallery/Falak-Astral-Indigo-EN.png">
+  <img src="face-gallery/Falak-Astral-Indigo-EN.png" width="100%" alt="Falak clock face — English screen gallery" />
+</a>
+
+<details>
+<summary>Tamil</summary>
+
+<a href="face-gallery/Falak-Astral-Indigo-TA.png">
+  <img src="face-gallery/Falak-Astral-Indigo-TA.png" width="100%" alt="Falak clock face — Tamil screen gallery" />
+</a>
+
+</details>
+
+<details>
+<summary>Sinhala</summary>
+
+<a href="face-gallery/Falak-Astral-Indigo-SI.png">
+  <img src="face-gallery/Falak-Astral-Indigo-SI.png" width="100%" alt="Falak clock face — Sinhala screen gallery" />
+</a>
+
+</details>
+
+## Zellij
+
+**Palette:** Cobalt tile. A solid tile-colour block for the next prayer, a star frieze, and the clock above a full azan/iqamah timetable.
+
+<a href="face-gallery/Zellij-Cobalt-Tile-EN.png">
+  <img src="face-gallery/Zellij-Cobalt-Tile-EN.png" width="100%" alt="Zellij clock face — English screen gallery" />
+</a>
+
+<details>
+<summary>Tamil</summary>
+
+<a href="face-gallery/Zellij-Cobalt-Tile-TA.png">
+  <img src="face-gallery/Zellij-Cobalt-Tile-TA.png" width="100%" alt="Zellij clock face — Tamil screen gallery" />
+</a>
+
+</details>
+
+<details>
+<summary>Sinhala</summary>
+
+<a href="face-gallery/Zellij-Cobalt-Tile-SI.png">
+  <img src="face-gallery/Zellij-Cobalt-Tile-SI.png" width="100%" alt="Zellij clock face — Sinhala screen gallery" />
 </a>
 
 </details>
@@ -728,7 +780,7 @@ Earlier Classic and Horizon sheets are kept below for comparing alternate palett
 Connect an Android device or emulator, then run from the repository root with JDK 17 available:
 
 ```bash
-FACE_GALLERY_FACES=horizon,ufuq,safaa,noor,sahar,kaash,mihrab \
+FACE_GALLERY_FACES=horizon,ufuq,safaa,noor,sahar,kaash,mihrab,falak,zellij \
   ./scripts/generate_face_gallery.sh
 ```
 

@@ -4,7 +4,7 @@ set -euo pipefail
 workspace_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 output_dir="${1:-$workspace_dir/build/face-screenshots}"
 resolution_matrix="${FACE_PREVIEW_RESOLUTIONS:-current}"
-face_matrix="${FACE_PREVIEW_FACES:-classic,horizon,ufuq,safaa,noor,sahar,kaash,mihrab}"
+face_matrix="${FACE_PREVIEW_FACES:-classic,horizon,ufuq,safaa,noor,sahar,kaash,mihrab,falak,zellij}"
 scenario_matrix="${FACE_PREVIEW_SCENARIOS:-digital,analog,azan-hour,iqamah-hour,countdown,iqamah-countdown,friday-night-bayan,dua,bayan}"
 language_matrix="${FACE_PREVIEW_LANGUAGES:-en,ta,si}"
 # Leave unset to use each face's own canonical palette (see face_theme below). Set to a
@@ -28,6 +28,8 @@ face_theme() {
         sahar) echo "daylight_ivory" ;;
         kaash) echo "ink_saffron" ;;
         mihrab) echo "sand_terracotta" ;;
+        falak) echo "astral_indigo" ;;
+        zellij) echo "cobalt_tile" ;;
     esac
 }
 

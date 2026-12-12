@@ -81,6 +81,7 @@ object UfuqScreenFace : ScreenFace {
     override val name = "Ufuq"
     override val description = "Horizon timeline with a 12-hour analog dial"
     override val recommendedColorThemeId = "horizon_dusk"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,
@@ -564,7 +565,7 @@ object UfuqScreenFace : ScreenFace {
     val hourAngle by rememberClockwiseHandAngle(hourAngleTarget, "ufuq_hour")
     val minuteAngle by rememberClockwiseHandAngle(minuteAngleTarget, "ufuq_minute")
     val secondAngle by rememberClockwiseHandAngle(secondAngleTarget, "ufuq_second")
-    val handColor = Color.White
+    val handColor = c.textPrimary
     val tickColor = c.textSecondary.copy(alpha = .80f)
     val numberPaint = remember(handColor) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {

@@ -11,6 +11,8 @@ import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,13 +65,15 @@ private fun mihrabCartoucheShape(taperFraction: Float = 0.4f) =
 private val MihrabCartoucheShape = mihrabCartoucheShape()
 private val MihrabCartoucheShapeShortTaper = mihrabCartoucheShape(0.24f)
 
-private val MihrabFrameTop = Color(0xFFEEC388)
-private val MihrabFrameBottom = Color(0xFFB07B3C)
-private val MihrabAlertFrameTop = Color(0xFFE9955F)
-private val MihrabAlertFrameBottom = Color(0xFF8D4A24)
-private val MihrabArchFill = Color(0xFF221913)
-private val MihrabBandGold = Color(0xFFC98F4A)
-private val MihrabTerracotta = Color(0xFFD97742)
+// Ornament roles read from the active theme; under sand_terracotta they resolve to the
+// original gold/terracotta design values (band and alert frame within a few shades).
+private val MihrabFrameTop @Composable @ReadOnlyComposable get() = LocalColorTheme.current.primaryAccentLight
+private val MihrabFrameBottom @Composable @ReadOnlyComposable get() = LocalColorTheme.current.primaryAccentDark
+private val MihrabAlertFrameTop @Composable @ReadOnlyComposable get() = lerp(MihrabTerracotta, Color.White, .2f)
+private val MihrabAlertFrameBottom @Composable @ReadOnlyComposable get() = lerp(MihrabTerracotta, Color.Black, .35f)
+private val MihrabArchFill @Composable @ReadOnlyComposable get() = LocalColorTheme.current.surfaceCard
+private val MihrabBandGold @Composable @ReadOnlyComposable get() = lerp(MihrabFrameTop, MihrabFrameBottom, .5f)
+private val MihrabTerracotta @Composable @ReadOnlyComposable get() = LocalColorTheme.current.uiTertiary
 
 private const val MihrabDigitalAspect = 700f / 470f
 private const val MihrabAnalogAspect = 780f / 900f
@@ -85,6 +89,7 @@ object MihrabScreenFace : ScreenFace {
     override val name = "Mihrab"
     override val description = "Ornamental arch and lattice prayer band"
     override val recommendedColorThemeId = "sand_terracotta"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,
@@ -679,13 +684,13 @@ private fun khatimDialMetrics(minDimensionPx: Float): KhatimDialMetrics {
                 )
             }
             drawCircle(c.primaryAccent, r, center, style = Stroke(ringWidth))
-            drawCircle(MihrabArchFill, (r - ringWidth * 0.45f).coerceAtLeast(0f), center)
+            drawCircle(c.surfaceCard, (r - ringWidth * 0.45f).coerceAtLeast(0f), center)
             drawMinuteTickRing(center, r * .94f, r * .87f, c.primaryAccent)
             drawRegulatorMinuteMarks(center, r * 1.06f, c.primaryAccent)
             drawClockHand(center, r * 0.60f, hourAngle, c.textPrimary, r * 0.034f)
             drawClockHand(center, r * 0.84f, minuteAngle, c.textPrimary, r * 0.018f)
             if (data.clock.showSeconds) {
-                drawClockHand(center, r * 0.89f, secondAngle, MihrabTerracotta, r * 0.008f)
+                drawClockHand(center, r * 0.89f, secondAngle, c.uiTertiary, r * 0.008f)
             }
             drawCircle(c.primaryAccent, r * 0.068f, center)
         }

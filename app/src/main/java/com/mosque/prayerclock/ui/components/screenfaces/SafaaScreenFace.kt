@@ -36,6 +36,7 @@ object SafaaScreenFace : ScreenFace {
     override val name = "Safaa"
     override val description = "Calm ruled page with a Roman regulator dial"
     override val recommendedColorThemeId = "notice_paper"
+    override val usesFacePalette = true
 
     @Composable override fun Dashboard(
         data: ScreenDisplayData,
